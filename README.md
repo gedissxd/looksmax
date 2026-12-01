@@ -44,7 +44,7 @@ Then open http://localhost:3000.
 
 Without a key, the rest of the app works normally and the Coach page explains that the coach isn't switched on yet.
 
-The default model is `gemini-3.8-flash`. If Google renames or retires it, set `GEMINI_MODEL` to a current Flash model; no code change is needed.
+The coach uses `gemini-3.8-flash`. If that model is overloaded, out of free quota or unavailable, the server automatically tries `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, so users still get a reply. Override these with `GEMINI_MODEL` and `GEMINI_FALLBACK_MODELS` (comma-separated); no code change is needed.
 
 On the free tier, Google may use prompts to improve its products, and there are per-minute and per-day request limits. When a limit is hit, users see "The free AI limit has been reached for now".
 

@@ -52,6 +52,7 @@ describe("POST /api/chat", () => {
   beforeEach(() => {
     vi.stubEnv("GEMINI_API_KEY", "test-key");
     vi.stubEnv("GEMINI_MODEL", "");
+    vi.stubEnv("GEMINI_FALLBACK_MODELS", undefined);
     generateContentStream.mockReset();
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
@@ -74,6 +75,39 @@ describe("POST /api/chat", () => {
     generateContentStream.mockResolvedValue(chunks("ok"));
     await (await POST(request({ profile, day: 1, messages: [{ role: "user", text: "Hi" }] }))).text();
     expect(generateContentStream.mock.calls[0][0].model).toBe("gemini-custom");
+  });
+
+  it("falls back to a lighter model when the main one is overloaded", async () => {
+    generateContentStream
+      .mockRejectedValueOnce(new ApiError({ message: "high demand", status: 503 }))
+      .mockResolvedValueOnce(chunks("Backup ", "reply."));
+    const res = await POST(request({ profile, day: 1, messages: [{ role: "user", text: "Hi" }] }));
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("Backup reply.");
+    expect(generateContentStream.mock.calls.map((c) => c[0].model)).toEqual([
+      "gemini-3.8-flash",
+      "gemini-3.5-flash-lite",
+    ]);
+  });
+
+  it("doesn't retry other models for a bad key", async () => {
+    generateContentStream.mockRejectedValue(new ApiError({ message: "API key not valid", status: 400 }));
+    const res = await POST(request({ profile, day: 1, messages: [{ role: "user", text: "Hi" }] }));
+    expect(res.status).toBe(502);
+    expect(generateContentStream).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses only GEMINI_FALLBACK_MODELS when set, and reports when all are busy", async () => {
+    vi.stubEnv("GEMINI_FALLBACK_MODELS", "backup-a, backup-b");
+    generateContentStream.mockRejectedValue(new ApiError({ message: "high demand", status: 503 }));
+    const res = await POST(request({ profile, day: 1, messages: [{ role: "user", text: "Hi" }] }));
+    expect(generateContentStream.mock.calls.map((c) => c[0].model)).toEqual([
+      "gemini-3.8-flash",
+      "backup-a",
+      "backup-b",
+    ]);
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).toContain("very busy");
   });
 
   it("explains how to switch the coach on when there's no key", async () => {

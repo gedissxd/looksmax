@@ -3,6 +3,24 @@ import { parseChatRequest, toGeminiContents } from "@/lib/chat";
 import { buildSystemPrompt } from "@/lib/coachPrompt";
 
 const DEFAULT_MODEL = "gemini-3.8-flash";
+/** Tried in order when the main model is overloaded, out of free quota or unavailable. */
+const DEFAULT_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+/** How long to wait for a model to start replying before trying the next one. */
+const ATTEMPT_TIMEOUT_MS = 20_000;
+
+function modelChain(): string[] {
+  const primary = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const configured = process.env.GEMINI_FALLBACK_MODELS;
+  const fallbacks =
+    configured === undefined ? DEFAULT_FALLBACKS : configured.split(",").map((m) => m.trim()).filter(Boolean);
+  return [...new Set([primary, ...fallbacks])];
+}
+
+/** Overload, quota, outage, retired model or a slow start: another model may still answer. */
+function shouldTryNextModel(err: unknown, attempt: AbortSignal): boolean {
+  if (attempt.aborted) return true;
+  return err instanceof ApiError && [404, 429, 500, 503, 504].includes(err.status);
+}
 
 // A simple per-instance limit so one visitor can't use up the free daily quota.
 const WINDOW_MS = 10 * 60_000;
@@ -27,6 +45,7 @@ function friendlyError(err: unknown): { message: string; status: number } {
   if (status === 400 || status === 403 || status === 401)
     return { message: "The AI coach isn't set up correctly. Check the Gemini API key and model name.", status: 502 };
   if (status === 404) return { message: "The configured Gemini model wasn't found. Check GEMINI_MODEL.", status: 502 };
+  if (status === 503) return { message: "The free AI is very busy right now. Try again in a minute.", status: 503 };
   return { message: "The coach couldn't reply just now. Try again in a moment.", status: 502 };
 }
 
@@ -50,21 +69,38 @@ export async function POST(request: Request) {
   const { profile, day, messages } = parsed.value;
 
   const ai = new GoogleGenAI({ apiKey });
-  let stream: AsyncGenerator<{ text?: string }>;
-  try {
-    stream = await ai.models.generateContentStream({
-      model: process.env.GEMINI_MODEL || DEFAULT_MODEL,
-      contents: toGeminiContents(messages),
-      config: {
-        systemInstruction: buildSystemPrompt(profile, day),
-        temperature: 0.7,
-        maxOutputTokens: 2048,
-        abortSignal: request.signal,
-      },
-    });
-  } catch (err) {
-    console.error("Gemini request failed", err);
-    const { message, status } = friendlyError(err);
+  const contents = toGeminiContents(messages);
+  const systemInstruction = buildSystemPrompt(profile, day);
+  const models = modelChain();
+
+  let stream: AsyncGenerator<{ text?: string }> | undefined;
+  let lastError: unknown;
+  for (const [i, model] of models.entries()) {
+    const isLast = i === models.length - 1;
+    // Abort when the visitor leaves, or when a busy model is slow to start replying.
+    const controller = new AbortController();
+    const onLeave = () => controller.abort();
+    request.signal.addEventListener("abort", onLeave);
+    const timer = isLast ? undefined : setTimeout(() => controller.abort(), ATTEMPT_TIMEOUT_MS);
+    try {
+      stream = await ai.models.generateContentStream({
+        model,
+        contents,
+        config: { systemInstruction, temperature: 0.7, maxOutputTokens: 2048, abortSignal: controller.signal },
+      });
+      break;
+    } catch (err) {
+      lastError = err;
+      request.signal.removeEventListener("abort", onLeave);
+      if (request.signal.aborted) return new Response(null, { status: 499 });
+      console.error(`Gemini request to ${model} failed`, err);
+      if (!shouldTryNextModel(err, controller.signal)) break;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  if (!stream) {
+    const { message, status } = friendlyError(lastError);
     return jsonError(message, status);
   }
 
