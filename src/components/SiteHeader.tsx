@@ -6,6 +6,7 @@ import { useAppState } from "@/lib/store";
 
 const NAV = [
   { href: "/plan", label: "Today" },
+  { href: "/coach", label: "Coach" },
   { href: "/profile", label: "Profile" },
 ];
 

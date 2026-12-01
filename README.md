@@ -5,8 +5,9 @@ A free 30-day glow-up planner. Users answer six quick questions (age, goals, ski
 - **Their five biggest wins**: the highest-impact changes for them, ranked, with what each costs at their budget.
 - **A daily checklist** (morning, during the day, evening) that builds week by week. For example, skin actives start in week 2 and ramp up slowly.
 - **A 30-day tracker** where each day fills up as its checklist is ticked off, plus a tip of the day and what to expect by week 1, 2 and day 30.
+- **Max, an AI coach chat** powered by Google Gemini's free tier. It knows the user's profile and plan day, streams replies, and gives photo feedback to users 18 and over.
 
-Everything runs in the browser. There's no account, no server and no AI API cost. Progress is saved in `localStorage`.
+There's no account. The plan and progress work entirely in the browser and are saved in `localStorage`, along with the chat history. Only coach messages leave the device; they go to Gemini through the app's `/api/chat` route.
 
 ## Safety
 
@@ -16,6 +17,8 @@ The plan engine (`src/lib/plan.ts`) only suggests safe, evidence-based habits:
 - Under-18s get age-appropriate plans: no retinol, calorie targets or whitening, and 8–10 hours of sleep.
 - Salicylic acid and retinol never land on the same night.
 - Thinning hair and severe acne are routed to a doctor or dermatologist.
+
+The coach's system prompt (`src/lib/coachPrompt.ts`) repeats these rules for the AI. It also bans attractiveness ratings and degrading slang, and responds supportively to signs of body dysmorphia or distress. The server checks every request before it reaches Gemini, blocks photos for under-18s, and limits how fast one visitor can send messages.
 
 These rules are covered by unit tests.
 
@@ -31,13 +34,25 @@ npm run dev
 
 Then open http://localhost:3000.
 
+### Switch on the AI coach (free)
+
+1. Get a free API key at [Google AI Studio](https://aistudio.google.com/apikey). No credit card is needed.
+2. Copy `.env.example` to `.env.local` and paste the key after `GEMINI_API_KEY=`.
+3. Restart `npm run dev`.
+
+Without a key, the rest of the app works normally and the Coach page explains that the coach isn't switched on yet.
+
+The default model is `gemini-3.8-flash`. If Google renames or retires it, set `GEMINI_MODEL` to a current Flash model; no code change is needed.
+
+On the free tier, Google may use prompts to improve its products, and there are per-minute and per-day request limits. When a limit is hit, users see "The free AI limit has been reached for now".
+
 ```bash
 npm test
 ```
 
 ## Deploy
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No environment variables are needed.
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new). In the project's settings, add `GEMINI_API_KEY` under Environment Variables to switch on the coach.
 
 ## Project layout
 
@@ -49,8 +64,8 @@ Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No envir
 | `src/app/onboarding` | The six-step questionnaire |
 | `src/app/plan` | Today's checklist, the 30-day grid, focus areas and milestones |
 | `src/app/profile` | Edit answers, restart the plan, delete data |
-| `prompts/system-prompt.md` | System prompt for adding an AI coach chat later |
-
-## Adding an AI coach later
-
-`prompts/system-prompt.md` is ready to use as a system prompt for a chat feature. Free tiers such as Google Gemini or Groq work well for this. You'd add a route handler that sends the user's profile plus the prompt to the model.
+| `src/app/coach` | The AI coach chat |
+| `src/app/api/chat/route.ts` | Server route that checks requests and streams replies from Gemini |
+| `src/lib/coachPrompt.ts` | The coach's system prompt, filled with the user's profile |
+| `src/lib/chat.ts` | Request validation and conversion to Gemini's format |
+| `prompts/system-prompt.md` | The original prompt, for reuse with other AI tools |

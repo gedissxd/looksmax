@@ -1,5 +1,9 @@
 # Looksmax App — AI System Prompt
 
+> The app's live version of this prompt is in `src/lib/coachPrompt.ts`. It fills in the
+> placeholders automatically from the user's profile and plan. Keep the two in sync if you
+> change the rules.
+
 Paste everything inside the block below into the **system prompt** of your AI
 model (Claude, OpenAI, etc.). Replace the `{{placeholders}}` with real values
 from your app at runtime, or delete any you don't use.

@@ -107,6 +107,9 @@ function PlanView() {
           <aside className="mt-10 rounded-2xl border-l-4 border-glow bg-surface px-5 py-5" aria-label="Tip of the day">
             <h2 className="text-sm font-bold text-muted">Tip for day {selected}</h2>
             <p className="mt-2 text-lg leading-relaxed">{tip.text}</p>
+            <Link href="/coach" className="mt-3 inline-block font-semibold text-cobalt underline-offset-4 hover:underline">
+              Have a question? Ask your coach
+            </Link>
           </aside>
         </div>
 
