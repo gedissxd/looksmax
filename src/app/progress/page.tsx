@@ -4,6 +4,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { NeedsPlan } from "@/components/NeedsPlan";
+import { TrendCharts } from "@/components/TrendCharts";
 import { resizeToBlob } from "@/lib/image";
 import { addPhoto, deletePhoto, type Pose, type ProgressPhoto, usePhotos, usePhotoUrls } from "@/lib/photos";
 import { dayNumber, toDateKey } from "@/lib/plan";
@@ -15,7 +16,7 @@ const POSES: { value: Pose; label: string }[] = [
   { value: "side", label: "Side" },
 ];
 
-export default function PhotosPage() {
+export default function ProgressPage() {
   const state = useAppState();
   const photos = usePhotos();
   const urls = usePhotoUrls(photos);
@@ -26,7 +27,7 @@ export default function PhotosPage() {
 
   if (state === undefined || photos === undefined) return <div className="min-h-[60vh]" aria-busy="true" />;
   if (state === null)
-    return <NeedsPlan title="Progress photos" text="Build your plan first, then take your day 1 photos here." />;
+    return <NeedsPlan title="Progress" text="Build your plan first, then track your check-ins and photos here." />;
 
   const day = Math.min(dayNumber(state.startDate), PLAN_LENGTH);
   const ofPose = (photos ?? []).filter((p) => p.pose === pose);
@@ -46,15 +47,23 @@ export default function PhotosPage() {
 
   return (
     <div className="pt-8 sm:pt-12">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h1 className="display text-6xl sm:text-7xl">Progress photos</h1>
-          <p className="mt-4 max-w-xl text-lg text-muted">
-            The mirror lies; photos don&apos;t. Same spot, same light, relaxed face. Photos are saved only on this
-            device and never uploaded.
-          </p>
-        </div>
-      </div>
+      <h1 className="display text-6xl sm:text-7xl">Progress</h1>
+      <p className="mt-4 max-w-xl text-lg text-muted">
+        How you feel, day by day, and how you look, side by side. Everything here stays on this device.
+      </p>
+
+      <section className="mt-12" aria-labelledby="trends-heading">
+        <h2 id="trends-heading" className="text-2xl font-bold">
+          Check-in trends
+        </h2>
+        <p className="mt-1 mb-5 text-sm text-muted">Your daily 1–5 ratings from the Today screen.</p>
+        <TrendCharts checkins={state.checkins} startDate={state.startDate} lastDay={day} />
+      </section>
+
+      <h2 className="mt-16 text-2xl font-bold">Photos</h2>
+      <p className="mt-1 max-w-xl text-sm text-muted">
+        The mirror lies; photos don&apos;t. Same spot, same light, relaxed face. Never uploaded.
+      </p>
 
       {photos === null && (
         <p role="alert" className="mt-8 border-l-4 border-danger bg-surface px-5 py-4 font-semibold">
@@ -62,7 +71,7 @@ export default function PhotosPage() {
         </p>
       )}
 
-      <div className="mt-10 flex flex-wrap items-center gap-3">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         <div role="radiogroup" aria-label="Pose" className="flex border border-line bg-surface">
           {POSES.map((p) => (
             <button

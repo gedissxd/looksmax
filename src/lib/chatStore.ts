@@ -23,6 +23,8 @@ export function useChatHistory(): ChatMessage[] | undefined {
   return value === undefined ? undefined : (value?.messages ?? EMPTY);
 }
 
+export const getChat = (): ChatMessage[] => store.get()?.messages ?? [];
+
 export function saveChat(messages: ChatMessage[]) {
   const clean = messages.slice(-MAX_SAVED).map(({ role, text, image, hadImage }) => ({
     role,

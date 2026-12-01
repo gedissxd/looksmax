@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { CheckInCard } from "@/components/CheckInCard";
 import { askAboutHref, Checklist } from "@/components/Checklist";
 import { DayGrid } from "@/components/DayGrid";
 import { NeedsPlan } from "@/components/NeedsPlan";
 import { RemindersCard } from "@/components/RemindersCard";
 import { dayNumber, focusAreas, milestones, tasksForDay, tipForDay, weekOf } from "@/lib/plan";
+import { dateForDay } from "@/lib/checkins";
+import { applyCustomizations } from "@/lib/customize";
 import { currentStreak, daysComplete } from "@/lib/progress";
 import { restartPlan, toggleTask, useAppState } from "@/lib/store";
 import { PLAN_LENGTH, type Slot } from "@/lib/types";
@@ -32,9 +35,10 @@ function PlanView() {
   const finished = today > PLAN_LENGTH;
   const [selected, setSelected] = useState(currentDay);
 
+  const customizations = state.customizations;
   const allTasks = useMemo(
-    () => Array.from({ length: PLAN_LENGTH }, (_, i) => tasksForDay(profile, i + 1)),
-    [profile],
+    () => Array.from({ length: PLAN_LENGTH }, (_, i) => applyCustomizations(tasksForDay(profile, i + 1), customizations)),
+    [profile, customizations],
   );
   const fill = allTasks.map((tasks, i) => {
     const ids = new Set(tasks.map((t) => t.id));
@@ -178,7 +182,26 @@ function PlanView() {
             <DayGrid fill={fill} today={today} selected={selected} onSelect={setSelected} />
           </div>
 
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold">Checklist</h2>
+            <Link
+              href="/routine"
+              className="border border-line px-4 py-2 text-sm font-semibold transition-colors hover:border-ink active:translate-y-px"
+            >
+              Customize routine
+            </Link>
+          </div>
           <Checklist tasks={tasks} done={doneToday} locked={locked} onToggle={(id) => toggleTask(selected, id)} />
+
+          {!locked && (
+            <div className="mt-10">
+              <CheckInCard
+                date={dateForDay(startDate, selected)}
+                entry={state.checkins?.[dateForDay(startDate, selected)]}
+                label={selected === today ? "Today's check-in" : `Day ${selected} check-in`}
+              />
+            </div>
+          )}
 
           <aside className="mt-10 border-l-4 border-scarlet bg-surface px-5 py-5" aria-label="Tip of the day">
             <h2 className="text-sm font-bold text-muted">Tip for day {selected}</h2>

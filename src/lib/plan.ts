@@ -2,7 +2,7 @@ import { AREA_INFO, TIPS } from "./content";
 import type { AreaId, FocusArea, Milestone, Profile, Task, Tip } from "./types";
 import { PLAN_LENGTH } from "./types";
 
-type CoachArea = Exclude<AreaId, "progress">;
+type CoachArea = Exclude<AreaId, "progress" | "custom">;
 
 /** Order used to break ties: higher-impact areas first. */
 const TIE_ORDER: CoachArea[] = [

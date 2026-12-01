@@ -11,6 +11,8 @@ export const useThemeChoice = (): ThemeChoice | undefined => {
   return v === undefined ? undefined : (v ?? "dark");
 };
 
+export const getThemeChoice = (): ThemeChoice => store.get() ?? "dark";
+
 function apply(choice: ThemeChoice) {
   const light = choice === "light" || (choice === "system" && matchMedia("(prefers-color-scheme: light)").matches);
   if (light) document.documentElement.dataset.theme = "light";

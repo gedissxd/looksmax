@@ -57,6 +57,24 @@ export async function addPhoto(photo: Omit<ProgressPhoto, "id" | "createdAt">): 
   notify();
 }
 
+/** Stores photos exactly as given, keeping their ids (used when restoring a backup). */
+export async function putPhotos(photos: ProgressPhoto[]): Promise<void> {
+  if (!photos.length) return;
+  const db = await openDb();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      for (const p of photos) tx.objectStore(STORE).put(p);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+  notify();
+}
+
 export async function deletePhoto(id: string): Promise<void> {
   await run("readwrite", (s) => s.delete(id));
   notify();

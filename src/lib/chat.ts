@@ -42,7 +42,7 @@ const LISTS: { [K in keyof Profile]?: readonly string[] } = {
   hairConcerns: ["thinning", "dandruff", "frizz", "oily-scalp"],
 };
 
-function parseProfile(value: unknown): Profile | null {
+export function parseProfile(value: unknown): Profile | null {
   if (!value || typeof value !== "object") return null;
   const p = value as Record<string, unknown>;
   if (typeof p.age !== "number" || !Number.isInteger(p.age) || p.age < MIN_AGE || p.age > 100) return null;

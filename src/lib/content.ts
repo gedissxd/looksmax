@@ -6,7 +6,7 @@ interface AreaInfo {
   spend: Record<Budget, string>;
 }
 
-export const AREA_INFO: Record<Exclude<AreaId, "progress">, AreaInfo> = {
+export const AREA_INFO: Record<Exclude<AreaId, "progress" | "custom">, AreaInfo> = {
   skin: {
     title: "Skincare basics",
     why: (p) =>

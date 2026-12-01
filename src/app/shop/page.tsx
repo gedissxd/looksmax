@@ -19,7 +19,7 @@ const money = ([a, b]: [number, number]) => (a === b ? `$${a}` : `$${a}–${b}`)
 
 export default function ShopPage() {
   const state = useAppState();
-  const items = useMemo(() => (state ? shoppingList(state.profile) : []), [state]);
+  const items = useMemo(() => (state ? shoppingList(state.profile, state.customizations) : []), [state]);
 
   if (state === undefined) return <div className="min-h-[60vh]" aria-busy="true" />;
   if (state === null)

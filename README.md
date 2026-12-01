@@ -7,6 +7,10 @@ A free 30-day glow-up planner. Users answer six quick questions (age, goals, ski
 - **Their five biggest wins**: the highest-impact changes for them, ranked, with what each costs at their budget.
 - **A daily checklist** (morning, during the day, evening) that builds week by week. For example, skin actives start in week 2 and ramp up slowly.
 - **A 30-day tracker** where each day fills up as its checklist is ticked off, plus a tip of the day and what to expect by week 1, 2 and day 30.
+- **Customize routine**: add your own daily tasks, hide tasks that don't apply, and move tasks between morning, day and evening. The checklist, stats and shopping list all follow.
+- **Daily check-in**: rate skin, sleep, energy and confidence from 1 to 5, with trend charts (and a table view) on the Progress page.
+- **How-to guides** with diagrams: haircuts by face shape, skincare order, beard lines, clothes fit, photo angles and brows, linked from the related tasks.
+- **Backup and restore**: download one file with the plan, progress, check-ins, chat and photos, and restore it on another phone or browser.
 - **Progress photos** saved only on the device (IndexedDB), with a drag slider to compare any two days.
 - **A shopping list** of exactly the products the plan uses, matched to skin, hair and budget, with price ranges and an "I have this" checklist.
 - **Calendar reminders**: a downloadable `.ics` file with daily morning and evening routine reminders for the rest of the plan.
@@ -76,7 +80,12 @@ To switch on the coach in production, add `GEMINI_API_KEY` in the Vercel project
 | `src/app/onboarding` | The six-step questionnaire |
 | `src/app/plan` | Today's checklist, the 30-day grid, focus areas and milestones |
 | `src/app/profile` | Edit answers, restart the plan, delete data |
-| `src/app/photos` | Progress photos and before/after compare |
+| `src/app/progress` | Check-in trends, progress photos and before/after compare |
+| `src/app/routine` | Customize routine |
+| `src/app/guides` | How-to guides (content in `src/lib/guides.ts`) |
+| `src/lib/customize.ts` | Applies hidden, moved and custom tasks |
+| `src/lib/checkins.ts` | Check-in metrics, series and trends |
+| `src/lib/backup.ts`, `src/lib/backupFormat.ts` | Backup file creation, validation and restore |
 | `src/app/shop` | Shopping list built from the plan |
 | `src/lib/shopping.ts` | Maps plan tasks to products and prices |
 | `src/lib/photos.ts` | On-device photo storage (IndexedDB) |

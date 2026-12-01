@@ -1,3 +1,4 @@
+import type { Customizations } from "./customize";
 import { isMinor, tasksForDay } from "./plan";
 import type { AreaId, Budget, Profile } from "./types";
 import { PLAN_LENGTH } from "./types";
@@ -237,10 +238,12 @@ const TASK_PRODUCTS: Record<string, (p: Profile) => string[]> = {
 };
 
 /** Everything the user's 30-day plan calls for, in plan order, with prices for their budget. */
-export function shoppingList(p: Profile): ShoppingItem[] {
+export function shoppingList(p: Profile, c?: Customizations): ShoppingItem[] {
+  const hidden = new Set(c?.hidden ?? []);
   const ids: string[] = [];
   for (let day = 1; day <= PLAN_LENGTH; day++) {
     for (const task of tasksForDay(p, day)) {
+      if (hidden.has(task.id)) continue;
       for (const id of TASK_PRODUCTS[task.id]?.(p) ?? []) if (!ids.includes(id)) ids.push(id);
     }
   }

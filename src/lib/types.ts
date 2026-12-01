@@ -36,7 +36,8 @@ export type AreaId =
   | "posture"
   | "confidence"
   | "teeth"
-  | "progress";
+  | "progress"
+  | "custom";
 
 export type Slot = "am" | "pm" | "anytime";
 

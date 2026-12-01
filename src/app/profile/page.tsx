@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { BackupSection } from "@/components/BackupSection";
 import { ProfileForm } from "@/components/ProfileForm";
 import { clearChat } from "@/lib/chatStore";
 import { clearPhotos } from "@/lib/photos";
@@ -32,6 +33,14 @@ export default function ProfilePage() {
 
   return (
     <div className="pt-8 sm:pt-12">
+      <nav aria-label="Tools" className="mx-auto mb-14 grid max-w-2xl gap-px border border-line bg-line sm:grid-cols-3">
+        {TOOLS.map((t) => (
+          <Link key={t.href} href={t.href} className="group bg-surface p-5 transition-colors hover:bg-surface-2">
+            <span className="block font-bold">{t.title}</span>
+            <span className="mt-1 block text-sm text-muted">{t.text}</span>
+          </Link>
+        ))}
+      </nav>
       <p className="mx-auto mb-2 max-w-2xl text-muted">
         Edit your answers and your plan updates. Your progress is kept.
       </p>
@@ -46,13 +55,14 @@ export default function ProfilePage() {
       />
 
       <Appearance />
+      <BackupSection />
 
       <section className="mx-auto mt-12 max-w-2xl border-t border-line pt-8" aria-labelledby="data-heading">
         <h2 id="data-heading" className="text-xl font-bold">
           Your plan and data
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Your plan, progress, photos and chat history are saved only in this browser. Only coach messages leave the device; they go to Google Gemini to write replies.
+          Your plan, progress, check-ins, photos and chat history are saved only in this browser. Only coach messages leave the device; they go to Google Gemini to write replies.
         </p>
 
         <div className="mt-6 space-y-4">
@@ -135,6 +145,12 @@ function ConfirmRow({
     </div>
   );
 }
+
+const TOOLS = [
+  { href: "/routine", title: "Customize routine", text: "Add, hide or move tasks." },
+  { href: "/shop", title: "Shopping list", text: "What to buy for your plan." },
+  { href: "/guides", title: "Guides", text: "Quick how-tos with diagrams." },
+];
 
 const THEMES: { value: ThemeChoice; label: string }[] = [
   { value: "dark", label: "Dark" },

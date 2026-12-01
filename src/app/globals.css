@@ -13,6 +13,8 @@
   --primary-ink: #ffffff;
   --primary-soft: #16255a;
   --link: #8aa4ff;
+  /* Chart line color, validated against the surface for each theme. */
+  --chart: #2f5ae8;
   --scarlet: #ff2d12;
   --danger: #ff6a52;
   --glow: 0 0 18px rgb(47 90 232 / 0.55);
@@ -35,6 +37,7 @@
   --primary-ink: #ffffff;
   --primary-soft: #dce4f7;
   --link: #1034a6;
+  --chart: #2a52d6;
   --scarlet: #ff2400;
   --danger: #c81e00;
   --glow: 0 6px 18px -6px rgb(16 52 166 / 0.45);
@@ -48,6 +51,7 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-link: var(--link);
+  --color-chart: var(--chart);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);

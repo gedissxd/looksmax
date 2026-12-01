@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GUIDE_FOR_TASK, guideBySlug } from "@/lib/guides";
 import type { AreaId, Slot, Task } from "@/lib/types";
 
 /** A coach question about one task, prefilled on the Coach page. */
@@ -27,6 +28,7 @@ const AREA_LABEL: Record<AreaId, string> = {
   confidence: "Confidence",
   teeth: "Teeth",
   progress: "Progress",
+  custom: "Mine",
 };
 
 interface ChecklistProps {
@@ -87,10 +89,19 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                         {task.detail && <span className="mt-1 block text-sm leading-relaxed text-muted">{task.detail}</span>}
                       </span>
                     </label>
+                    {GUIDE_FOR_TASK[task.id] && (
+                      <Link
+                        href={`/guides/${GUIDE_FOR_TASK[task.id]}`}
+                        className="self-end pb-4 pr-1 text-sm font-semibold text-link underline-offset-4 hover:underline"
+                        title={guideBySlug(GUIDE_FOR_TASK[task.id])?.title}
+                      >
+                        Guide
+                      </Link>
+                    )}
                     <div className="flex shrink-0 flex-col items-end justify-between gap-2 py-4 pr-5">
                       <span className="text-xs font-semibold text-muted">{AREA_LABEL[task.area]}</span>
                       {PHOTO_TASKS.has(task.id) ? (
-                        <Link href="/photos" className="text-sm font-semibold text-link underline-offset-4 hover:underline">
+                        <Link href="/progress" className="text-sm font-semibold text-link underline-offset-4 hover:underline">
                           Take photos
                         </Link>
                       ) : (
