@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #566170;
+  --line: #d3dae2;
+  --cobalt: #2944e0;
+  --cobalt-ink: #ffffff;
+  --cobalt-soft: #dde3ff;
+  --glow: #ffd23f;
+  --danger: #b42318;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141c;
+    --surface: #161e29;
+    --ink: #e7edf3;
+    --muted: #97a3b3;
+    --line: #2a3543;
+    --cobalt: #7a90ff;
+    --cobalt-ink: #0e141c;
+    --cobalt-soft: #1f2a57;
+    --glow: #ffd23f;
+    --danger: #ff8a7a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-ink: var(--cobalt-ink);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-glow: var(--glow);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-bricolage);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+/* Condensed, heavy display type: the app's voice. */
+.display {
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* The vial fill in each day of the 30-day grid. */
+.vial {
+  transition: height 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
