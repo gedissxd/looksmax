@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Markdown } from "@/components/Markdown";
 import type { ChatImage, ChatMessage } from "@/lib/chat";
 import { MAX_MESSAGE_CHARS } from "@/lib/chat";
 import { clearChat, saveChat, useChatHistory } from "@/lib/chatStore";
+import { resizeToDataUrl } from "@/lib/image";
 import { dayNumber, isMinor } from "@/lib/plan";
 import { useAppState } from "@/lib/store";
 
@@ -18,14 +20,7 @@ const SUGGESTIONS = [
 
 /** Shrinks a photo to at most 1024px and re-encodes it as JPEG. */
 async function preparePhoto(file: File): Promise<{ image: ChatImage; preview: string }> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  const url = canvas.toDataURL("image/jpeg", 0.85);
+  const url = await resizeToDataUrl(file, 1024);
   return { image: { mimeType: "image/jpeg", data: url.split(",")[1] }, preview: url };
 }
 
@@ -51,7 +46,11 @@ export default function CoachPage() {
     );
   }
 
-  return <Chat history={history} profile={state.profile} day={dayNumber(state.startDate)} />;
+  return (
+    <Suspense>
+      <Chat history={history} profile={state.profile} day={dayNumber(state.startDate)} />
+    </Suspense>
+  );
 }
 
 function Chat({
@@ -63,7 +62,12 @@ function Chat({
   profile: NonNullable<ReturnType<typeof useAppState>>["profile"];
   day: number;
 }) {
-  const [draft, setDraft] = useState("");
+  // A question passed from the plan ("Ask Max about this") starts in the message box, ready to send.
+  const searchParams = useSearchParams();
+  const [draft, setDraft] = useState(() => (searchParams.get("q") ?? "").slice(0, MAX_MESSAGE_CHARS));
+  useEffect(() => {
+    if (searchParams.has("q")) window.history.replaceState(null, "", "/coach");
+  }, [searchParams]);
   const [photo, setPhoto] = useState<{ image: ChatImage; preview: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -228,7 +232,7 @@ function Chat({
       </div>
 
       <form
-        className="sticky bottom-0 mt-8 bg-bg pb-4 pt-3"
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] mt-8 bg-bg pb-4 pt-3 sm:bottom-0"
         onSubmit={(e) => {
           e.preventDefault();
           submit(draft);
@@ -276,6 +280,7 @@ function Chat({
           <textarea
             id="coach-input"
             rows={1}
+            autoFocus={Boolean(draft)}
             value={draft}
             maxLength={MAX_MESSAGE_CHARS}
             onChange={(e) => setDraft(e.target.value)}

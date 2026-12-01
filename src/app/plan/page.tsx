@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Checklist } from "@/components/Checklist";
 import { DayGrid } from "@/components/DayGrid";
+import { NeedsPlan } from "@/components/NeedsPlan";
+import { RemindersCard } from "@/components/RemindersCard";
 import { dayNumber, focusAreas, milestones, tasksForDay, tipForDay, weekOf } from "@/lib/plan";
+import { currentStreak, daysComplete } from "@/lib/progress";
 import { restartPlan, toggleTask, useAppState } from "@/lib/store";
 import { PLAN_LENGTH } from "@/lib/types";
 
@@ -13,20 +16,8 @@ export default function PlanPage() {
 
   if (state === undefined) return <div className="min-h-[60vh]" aria-busy="true" />;
 
-  if (state === null) {
-    return (
-      <div className="mx-auto max-w-xl pt-16 text-center">
-        <h1 className="display text-5xl">No plan yet</h1>
-        <p className="mt-4 text-lg text-muted">Answer six quick questions and your 30-day checklist will be ready.</p>
-        <Link
-          href="/onboarding"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
-        >
-          Build my plan
-        </Link>
-      </div>
-    );
-  }
+  if (state === null)
+    return <NeedsPlan title="No plan yet" text="Answer six quick questions and your 30-day checklist will be ready." />;
 
   return <PlanView key={state.startDate} />;
 }
@@ -48,6 +39,8 @@ function PlanView() {
     const count = (done[i + 1] ?? []).filter((id) => ids.has(id)).length;
     return tasks.length ? count / tasks.length : 0;
   });
+  const streak = currentStreak(fill, currentDay);
+  const completeDays = daysComplete(fill);
   const areas = useMemo(() => focusAreas(profile), [profile]);
   const plan = useMemo(() => milestones(profile), [profile]);
 
@@ -114,6 +107,18 @@ function PlanView() {
                 style={{ width: `${tasks.length ? (doneToday.length / tasks.length) * 100 : 0}%` }}
               />
             </div>
+            <dl className="mt-6 grid grid-cols-3 divide-x divide-line border border-line bg-surface">
+              {[
+                { label: "Day streak", value: streak, accent: streak > 0 },
+                { label: "Days complete", value: `${completeDays}/${PLAN_LENGTH}`, accent: false },
+                { label: "Week", value: `${weekOf(currentDay)}/4`, accent: false },
+              ].map((stat) => (
+                <div key={stat.label} className="px-4 py-3">
+                  <dt className="text-xs font-semibold text-muted">{stat.label}</dt>
+                  <dd className={`display mt-1 text-3xl tabular-nums ${stat.accent ? "text-scarlet" : ""}`}>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
           </header>
 
           <div className="mb-10 lg:hidden">
@@ -182,6 +187,8 @@ function PlanView() {
               ))}
             </ol>
           </section>
+
+          {!finished && <RemindersCard daysLeft={PLAN_LENGTH - currentDay + 1} planId={startDate} />}
         </div>
       </div>
     </div>

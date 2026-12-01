@@ -32,8 +32,12 @@ const FEATURES = [
     text: "Skin, hair, body, grooming and style tasks, sized to the minutes you have.",
   },
   {
-    title: "30-day tracker",
-    text: "Every day fills in as you go, so you can see your streak build.",
+    title: "Progress photos",
+    text: "Slide between day 1 and today. Photos never leave your phone.",
+  },
+  {
+    title: "Shopping list",
+    text: "Exactly what to buy for your plan, with prices for your budget.",
   },
   {
     title: "AI coach",
@@ -101,9 +105,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="What you get" className="grid border-y border-line sm:grid-cols-3">
+      <section aria-label="What you get" className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map((f) => (
-          <div key={f.title} className="border-line py-8 sm:border-l sm:px-8 sm:first:border-l-0 sm:first:pl-0">
+          <div key={f.title} className="bg-bg p-6 sm:p-7">
             <h2 className="text-lg font-bold">{f.title}</h2>
             <p className="mt-2 leading-relaxed text-muted">{f.text}</p>
           </div>

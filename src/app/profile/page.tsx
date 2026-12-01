@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ProfileForm } from "@/components/ProfileForm";
 import { clearChat } from "@/lib/chatStore";
+import { clearPhotos } from "@/lib/photos";
 import { deleteAllData, restartPlan, updateProfile, useAppState } from "@/lib/store";
 
 export default function ProfilePage() {
@@ -47,7 +48,7 @@ export default function ProfilePage() {
           Your plan and data
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Your plan, progress and chat history are saved only in this browser. Coach messages are sent to Google Gemini to write replies.
+          Your plan, progress, photos and chat history are saved only in this browser. Only coach messages leave the device; they go to Google Gemini to write replies.
         </p>
 
         <div className="mt-6 space-y-4">
@@ -73,12 +74,13 @@ export default function ProfilePage() {
 
           {confirm === "delete" ? (
             <ConfirmRow
-              text="Delete your profile, progress and chat history? This can't be undone."
+              text="Delete your profile, progress, photos and chat history? This can't be undone."
               action="Delete everything"
               danger
               onConfirm={() => {
                 deleteAllData();
                 clearChat();
+                void clearPhotos();
                 router.push("/");
               }}
               onCancel={() => setConfirm(null)}

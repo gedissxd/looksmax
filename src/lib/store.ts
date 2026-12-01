@@ -11,6 +11,8 @@ export interface AppState {
   startDate: string;
   /** Completed task ids, keyed by plan day. */
   done: Record<number, string[]>;
+  /** Shopping-list item ids the user already has. */
+  owned?: string[];
 }
 
 const isAppState = (v: unknown): v is AppState =>
@@ -45,4 +47,11 @@ export function toggleTask(day: number, taskId: string) {
   const list = current.done[day] ?? [];
   const next = list.includes(taskId) ? list.filter((id) => id !== taskId) : [...list, taskId];
   store.set({ ...current, done: { ...current.done, [day]: next } });
+}
+
+export function toggleOwned(itemId: string) {
+  const current = store.get();
+  if (!current) return;
+  const owned = current.owned ?? [];
+  store.set({ ...current, owned: owned.includes(itemId) ? owned.filter((id) => id !== itemId) : [...owned, itemId] });
 }

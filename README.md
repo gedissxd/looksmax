@@ -7,9 +7,13 @@ A free 30-day glow-up planner. Users answer six quick questions (age, goals, ski
 - **Their five biggest wins**: the highest-impact changes for them, ranked, with what each costs at their budget.
 - **A daily checklist** (morning, during the day, evening) that builds week by week. For example, skin actives start in week 2 and ramp up slowly.
 - **A 30-day tracker** where each day fills up as its checklist is ticked off, plus a tip of the day and what to expect by week 1, 2 and day 30.
+- **Progress photos** saved only on the device (IndexedDB), with a drag slider to compare any two days.
+- **A shopping list** of exactly the products the plan uses, matched to skin, hair and budget, with price ranges and an "I have this" checklist.
+- **Calendar reminders**: a downloadable `.ics` file with daily morning and evening routine reminders for the rest of the plan.
+- **Streaks and stats**, an "Ask Max" shortcut on every task, and install-to-home-screen support with a bottom tab bar on phones.
 - **Max, an AI coach chat** powered by Google Gemini's free tier. It knows the user's profile and plan day, streams replies, and gives photo feedback to users 18 and over.
 
-There's no account. The plan and progress work entirely in the browser and are saved in `localStorage`, along with the chat history. Only coach messages leave the device; they go to Gemini through the app's `/api/chat` route.
+There's no account. The plan and progress work entirely in the browser and are saved in `localStorage`, along with the chat history and progress photos. Only coach messages leave the device; they go to Gemini through the app's `/api/chat` route.
 
 ## Safety
 
@@ -72,6 +76,11 @@ To switch on the coach in production, add `GEMINI_API_KEY` in the Vercel project
 | `src/app/onboarding` | The six-step questionnaire |
 | `src/app/plan` | Today's checklist, the 30-day grid, focus areas and milestones |
 | `src/app/profile` | Edit answers, restart the plan, delete data |
+| `src/app/photos` | Progress photos and before/after compare |
+| `src/app/shop` | Shopping list built from the plan |
+| `src/lib/shopping.ts` | Maps plan tasks to products and prices |
+| `src/lib/photos.ts` | On-device photo storage (IndexedDB) |
+| `src/lib/calendar.ts` | Builds the reminders calendar file |
 | `src/app/coach` | The AI coach chat |
 | `src/app/api/chat/route.ts` | Server route that checks requests and streams replies from Gemini |
 | `src/lib/coachPrompt.ts` | The coach's system prompt, filled with the user's profile |

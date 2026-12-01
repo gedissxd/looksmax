@@ -1,6 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import type { AreaId, Slot, Task } from "@/lib/types";
+
+/** A coach question about one task, prefilled on the Coach page. */
+export const askAboutHref = (task: Task) =>
+  `/coach?q=${encodeURIComponent(`How do I do this well: "${task.title}"? Any tips for me?`)}`;
+
+const PHOTO_TASKS = new Set(["progress-before", "progress-after"]);
 
 const SLOTS: { slot: Slot; title: string }[] = [
   { slot: "am", title: "Morning" },
@@ -50,9 +57,9 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
               {items.map((task) => {
                 const checked = done.includes(task.id);
                 return (
-                  <li key={task.id}>
+                  <li key={task.id} className="flex transition-colors hover:bg-primary-soft/40">
                     <label
-                      className={`flex gap-4 px-5 py-4 transition-colors ${locked ? "cursor-default" : "cursor-pointer hover:bg-primary-soft/40"}`}
+                      className={`flex min-w-0 flex-1 gap-4 py-4 pl-5 pr-2 ${locked ? "cursor-default" : "cursor-pointer"}`}
                     >
                       <input
                         type="checkbox"
@@ -79,8 +86,27 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                         </span>
                         {task.detail && <span className="mt-1 block text-sm leading-relaxed text-muted">{task.detail}</span>}
                       </span>
-                      <span className="shrink-0 pt-0.5 text-xs font-semibold text-muted">{AREA_LABEL[task.area]}</span>
                     </label>
+                    <div className="flex shrink-0 flex-col items-end justify-between gap-2 py-4 pr-5">
+                      <span className="text-xs font-semibold text-muted">{AREA_LABEL[task.area]}</span>
+                      {PHOTO_TASKS.has(task.id) ? (
+                        <Link href="/photos" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                          Take photos
+                        </Link>
+                      ) : (
+                        <Link
+                          href={askAboutHref(task)}
+                          aria-label={`Ask Max about: ${task.title}`}
+                          title="Ask Max about this"
+                          className="flex size-8 items-center justify-center text-muted transition-colors hover:bg-primary hover:text-primary-ink"
+                        >
+                          <svg viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
+                            <path d="M4 5h16v11H9l-5 4z" strokeLinejoin="round" />
+                            <path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3M12 14.6v.1" strokeLinecap="round" />
+                          </svg>
+                        </Link>
+                      )}
+                    </div>
                   </li>
                 );
               })}
