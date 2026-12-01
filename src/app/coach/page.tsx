@@ -43,7 +43,7 @@ export default function CoachPage() {
         </p>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
         >
           Build my plan
         </Link>
@@ -138,7 +138,7 @@ function Chat({
   const empty = history.length === 0;
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col pt-4 sm:pt-8">
+    <div className="mx-auto flex max-w-3xl flex-col pt-8 sm:pt-12">
       <header className="flex items-end justify-between gap-4">
         <div>
           <h1 className="display text-6xl sm:text-7xl">Ask Max</h1>
@@ -152,7 +152,7 @@ function Chat({
               clearChat();
               setError(null);
             }}
-            className="shrink-0 border-2 border-line px-4 py-2 text-sm font-semibold hover:border-ink"
+            className="shrink-0 border-2 border-line px-4 py-2 text-sm font-semibold transition-colors hover:border-ink active:translate-y-px"
           >
             Clear chat
           </button>
@@ -169,7 +169,7 @@ function Chat({
                   key={s}
                   type="button"
                   onClick={() => submit(s)}
-                  className="border-2 border-line bg-surface px-4 py-2.5 text-left font-semibold hover:border-ink"
+                  className="border-2 border-line bg-surface px-4 py-2.5 text-left font-semibold transition-colors hover:border-ink active:translate-y-px"
                 >
                   {s}
                 </button>
@@ -292,7 +292,7 @@ function Chat({
           <button
             type="submit"
             disabled={busy || (!draft.trim() && !photo)}
-            className="h-11 shrink-0 bg-primary px-5 font-bold text-primary-ink hover:brightness-110 disabled:opacity-40"
+            className="h-11 shrink-0 bg-primary px-5 font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px disabled:opacity-40"
           >
             Send
           </button>

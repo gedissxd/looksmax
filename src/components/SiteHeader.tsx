@@ -15,29 +15,41 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-      <Link href={state ? "/plan" : "/"} className="display text-2xl text-ink">
-        looksmax
-      </Link>
-      {state && (
-        <nav aria-label="Main" className="flex gap-1">
-          {NAV.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`px-4 py-2 text-sm font-semibold ${
-                  active ? "bg-primary text-primary-ink" : "text-muted hover:text-ink"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link href={state ? "/plan" : "/"} className="flex items-center gap-2.5 text-ink">
+          <span aria-hidden className="grid size-5 grid-cols-2 gap-px">
+            <span className="bg-primary" />
+            <span className="bg-stone" />
+            <span className="bg-stone" />
+            <span className="bg-scarlet" />
+          </span>
+          <span className="display text-[1.35rem] leading-none">looksmax</span>
+        </Link>
+        {state && (
+          <nav aria-label="Main" className="flex h-full">
+            {NAV.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative flex items-center px-3 text-sm font-semibold transition-colors sm:px-4 ${
+                    active ? "text-ink" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-3 -bottom-px h-0.5 transition-colors sm:inset-x-4 ${active ? "bg-primary" : "bg-transparent"}`}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+        )}
+      </div>
     </header>
   );
 }

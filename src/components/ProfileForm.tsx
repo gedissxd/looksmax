@@ -304,7 +304,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
           <button
             type="button"
             onClick={() => setStep(step - 1)}
-            className="border-2 border-line px-6 py-3 font-semibold hover:border-ink"
+            className="border-2 border-line px-6 py-3 font-semibold transition-colors hover:border-ink active:translate-y-px"
           >
             Back
           </button>
@@ -312,7 +312,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
         <button
           type="submit"
           disabled={!current.valid}
-          className="bg-primary px-7 py-3 font-bold text-primary-ink hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+          className="bg-primary px-7 py-3 font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
         >
           {last ? submitLabel : "Next"}
         </button>

@@ -52,7 +52,7 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                 return (
                   <li key={task.id}>
                     <label
-                      className={`flex gap-4 px-4 py-4 ${locked ? "cursor-default" : "cursor-pointer hover:bg-primary-soft/40"}`}
+                      className={`flex gap-4 px-5 py-4 transition-colors ${locked ? "cursor-default" : "cursor-pointer hover:bg-primary-soft/40"}`}
                     >
                       <input
                         type="checkbox"
@@ -68,7 +68,7 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                         }`}
                       >
                         {checked && (
-                          <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                          <svg viewBox="0 0 16 16" className="tick-in size-3.5" fill="none" stroke="currentColor" strokeWidth={2.5}>
                             <path d="M3 8.5l3.2 3L13 4.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                         )}

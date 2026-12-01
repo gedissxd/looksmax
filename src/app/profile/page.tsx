@@ -19,7 +19,7 @@ export default function ProfilePage() {
         <h1 className="display text-5xl">No profile yet</h1>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
         >
           Build my plan
         </Link>
@@ -28,7 +28,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="pt-6 sm:pt-10">
+    <div className="pt-8 sm:pt-12">
       <p className="mx-auto mb-2 max-w-2xl text-muted">
         Edit your answers and your plan updates. Your progress is kept.
       </p>
@@ -65,7 +65,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => setConfirm("restart")}
-              className="border-2 border-line px-6 py-3 font-semibold hover:border-ink"
+              className="border-2 border-line px-6 py-3 font-semibold transition-colors hover:border-ink active:translate-y-px"
             >
               Restart plan from day 1
             </button>

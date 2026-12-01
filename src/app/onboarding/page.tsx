@@ -7,7 +7,7 @@ import { startPlan } from "@/lib/store";
 export default function OnboardingPage() {
   const router = useRouter();
   return (
-    <div className="pt-6 sm:pt-10">
+    <div className="pt-8 sm:pt-12">
       <ProfileForm
         submitLabel="Build my plan"
         onSubmit={(profile) => {

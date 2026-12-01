@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-});
+const display = Funnel_Display({ variable: "--font-funnel-display", subsets: ["latin"] });
+const body = Funnel_Sans({ variable: "--font-funnel-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Looksmax: your 30-day glow-up plan",
@@ -24,11 +21,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 sm:px-6">{children}</main>
-        <footer className="mx-auto w-full max-w-5xl px-4 pb-8 text-sm text-muted sm:px-6">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 sm:px-6">{children}</main>
+        <footer className="mx-auto w-full max-w-6xl border-t border-line px-4 py-8 text-sm text-muted sm:px-6">
           General advice only, not medical advice. See a doctor or dermatologist for anything painful,
           sudden or persistent.
         </footer>

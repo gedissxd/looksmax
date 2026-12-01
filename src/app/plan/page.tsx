@@ -20,7 +20,7 @@ export default function PlanPage() {
         <p className="mt-4 text-lg text-muted">Answer six quick questions and your 30-day checklist will be ready.</p>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
         >
           Build my plan
         </Link>
@@ -65,7 +65,7 @@ function PlanView() {
       : `${left} ${left === 1 ? "task" : "tasks"} left.`;
 
   return (
-    <div className="pt-4 sm:pt-8">
+    <div className="pt-8 sm:pt-12">
       {finished && (
         <div className="mb-10 border-l-8 border-scarlet bg-primary px-6 py-8 text-primary-ink sm:px-10">
           <h2 className="display text-4xl sm:text-5xl">30 days done.</h2>
@@ -83,19 +83,37 @@ function PlanView() {
         </div>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div className="min-w-0">
-          <header className="mb-8">
-            <p className="font-semibold text-muted">
+          <header className="mb-10">
+            <p className="text-sm font-semibold text-muted">
               {dayLabel}, week {weekOf(selected)} of 4
             </p>
-            <h1 className="display mt-1 text-7xl sm:text-8xl">
+            <h1 className="display mt-2 text-7xl sm:text-8xl">
               Day {selected}
-              <span className="text-muted"> / {PLAN_LENGTH}</span>
+              <span className="text-stone"> / {PLAN_LENGTH}</span>
             </h1>
-            <p className="mt-3 text-lg" aria-live="polite">
-              {status}
-            </p>
+            <div className="mt-6 flex items-baseline justify-between gap-4">
+              <p className="text-lg" aria-live="polite">
+                {status}
+              </p>
+              <p className="shrink-0 text-sm tabular-nums text-muted">
+                {doneToday.length}/{tasks.length} done
+              </p>
+            </div>
+            <div
+              className="mt-3 h-1.5 bg-line"
+              role="progressbar"
+              aria-label={`Day ${selected} progress`}
+              aria-valuemin={0}
+              aria-valuemax={tasks.length}
+              aria-valuenow={doneToday.length}
+            >
+              <div
+                className="h-full bg-primary transition-[width] duration-500"
+                style={{ width: `${tasks.length ? (doneToday.length / tasks.length) * 100 : 0}%` }}
+              />
+            </div>
           </header>
 
           <div className="mb-10 lg:hidden">
