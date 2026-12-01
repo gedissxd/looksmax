@@ -62,12 +62,21 @@ function Chat({
   profile: NonNullable<ReturnType<typeof useAppState>>["profile"];
   day: number;
 }) {
-  // A question passed from the plan ("Ask Max about this") starts in the message box, ready to send.
-  const searchParams = useSearchParams();
-  const [draft, setDraft] = useState(() => (searchParams.get("q") ?? "").slice(0, MAX_MESSAGE_CHARS));
+  // Next.js keeps this page alive between visits, so pick up every new question, not just the first.
+  const q = useSearchParams().get("q");
+  const [draft, setDraft] = useState("");
+  const [appliedQ, setAppliedQ] = useState<string | null>(null);
+  if (q !== appliedQ) {
+    setAppliedQ(q);
+    if (q) setDraft(q.slice(0, MAX_MESSAGE_CHARS));
+  }
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    if (searchParams.has("q")) window.history.replaceState(null, "", "/coach");
-  }, [searchParams]);
+    if (!q) return;
+    inputRef.current?.focus();
+    // Drop ?q= so a reload doesn't refill the box, and the same question can be asked again later.
+    window.history.replaceState(null, "", "/coach");
+  }, [q]);
   const [photo, setPhoto] = useState<{ image: ChatImage; preview: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -279,8 +288,8 @@ function Chat({
           </label>
           <textarea
             id="coach-input"
+            ref={inputRef}
             rows={1}
-            autoFocus={Boolean(draft)}
             value={draft}
             maxLength={MAX_MESSAGE_CHARS}
             onChange={(e) => setDraft(e.target.value)}
