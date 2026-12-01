@@ -96,7 +96,7 @@ export default function PhotosPage() {
           type="button"
           disabled={saving || photos === null}
           onClick={() => input.current?.click()}
-          className="bg-primary px-6 py-3 font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px disabled:opacity-50"
+          className="bg-primary px-6 py-3 font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px disabled:opacity-50"
         >
           {saving ? "Saving…" : `Add day ${day} ${pose} photo`}
         </button>

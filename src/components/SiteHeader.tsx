@@ -95,7 +95,7 @@ export function SiteHeader() {
       {state && (
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 sm:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 sm:hidden"
         >
           {NAV.map((item) => {
             const active = pathname === item.href;
@@ -105,7 +105,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative flex flex-col items-center gap-0.5 pb-2 pt-2.5 text-[0.7rem] font-semibold transition-colors ${
-                  active ? "text-primary" : "text-muted"
+                  active ? "text-link" : "text-muted"
                 }`}
               >
                 <span

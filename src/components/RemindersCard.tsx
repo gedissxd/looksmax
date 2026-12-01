@@ -61,7 +61,7 @@ export function RemindersCard({ daysLeft, planId }: { daysLeft: number; planId: 
         type="button"
         disabled={!valid}
         onClick={download}
-        className="mt-4 w-full bg-primary px-5 py-3 font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px disabled:opacity-50"
+        className="mt-4 w-full bg-primary px-5 py-3 font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px disabled:opacity-50"
       >
         Add reminders to my calendar
       </button>

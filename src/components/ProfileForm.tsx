@@ -312,7 +312,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
         <button
           type="submit"
           disabled={!current.valid}
-          className="bg-primary px-7 py-3 font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
+          className="bg-primary px-7 py-3 font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
         >
           {last ? submitLabel : "Next"}
         </button>

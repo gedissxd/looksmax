@@ -44,14 +44,14 @@ export function DayGrid({ fill, today, selected, onSelect, className = "" }: Day
               {day}
             </span>
             {isToday && (
-              <span aria-hidden className="absolute right-1 top-1 z-10 size-1.5 bg-scarlet sm:size-2" />
+              <span aria-hidden className="absolute right-1 top-1 z-10 size-1.5 bg-scarlet shadow-glow-scarlet sm:size-2" />
             )}
           </>
         );
 
-        const base = `relative flex aspect-[4/5] items-start justify-start overflow-hidden p-1.5 sm:p-2 ${
+        const base = `relative flex aspect-[4/5] items-start justify-start overflow-hidden p-1.5 transition-shadow sm:p-2 ${
           upcoming ? "border border-dashed border-line bg-transparent" : "border border-line bg-surface"
-        } ${isSelected ? "ring-2 ring-ink ring-offset-2 ring-offset-bg" : ""}`;
+        } ${full ? "border-primary shadow-glow" : ""} ${isSelected ? "ring-2 ring-ink ring-offset-2 ring-offset-bg" : ""}`;
 
         if (!interactive) {
           return (

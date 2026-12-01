@@ -38,7 +38,7 @@ export default function CoachPage() {
         </p>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px"
         >
           Build my plan
         </Link>
@@ -182,7 +182,7 @@ function Chat({
                 <button
                   type="button"
                   onClick={() => fileInput.current?.click()}
-                  className="border-2 border-dashed border-primary px-4 py-2.5 text-left font-semibold text-primary hover:bg-primary-soft"
+                  className="border-2 border-dashed border-primary px-4 py-2.5 text-left font-semibold text-link hover:bg-primary-soft"
                 >
                   Get feedback on a photo
                 </button>
@@ -221,7 +221,7 @@ function Chat({
               <button
                 type="button"
                 onClick={() => void send(retry)}
-                className="mt-2 font-semibold text-primary underline-offset-4 hover:underline"
+                className="mt-2 font-semibold text-link underline-offset-4 hover:underline"
               >
                 Try again
               </button>
@@ -297,7 +297,7 @@ function Chat({
           <button
             type="submit"
             disabled={busy || (!draft.trim() && !photo)}
-            className="h-11 shrink-0 bg-primary px-5 font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px disabled:opacity-40"
+            className="h-11 shrink-0 bg-primary px-5 font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px disabled:opacity-40"
           >
             Send
           </button>

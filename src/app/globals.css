@@ -1,9 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  /* Egyptian blue, stone blue and scarlet. */
+  /* Dark is the default look: deep Egyptian blue, stone blue and scarlet, with glowing accents. */
+  --bg: #060b20;
+  --surface: #0d1633;
+  --surface-2: #132048;
+  --ink: #eaf0fa;
+  --muted: #8fa2bf;
+  --line: #1f2c55;
+  --stone: #7e97b0;
+  --primary: #2f5ae8;
+  --primary-ink: #ffffff;
+  --primary-soft: #16255a;
+  --link: #8aa4ff;
+  --scarlet: #ff2d12;
+  --danger: #ff6a52;
+  --glow: 0 0 18px rgb(47 90 232 / 0.55);
+  --glow-scarlet: 0 0 14px rgb(255 45 18 / 0.7);
+  --backdrop: radial-gradient(1100px 620px at 15% -8%, rgb(47 90 232 / 0.28), transparent 62%),
+    radial-gradient(800px 500px at 100% 0%, rgb(126 151 176 / 0.1), transparent 60%);
+  color-scheme: dark;
+}
+
+/* Light look, chosen in Profile (or "Match device" on a light-mode phone). */
+:root[data-theme="light"] {
   --bg: #e9eef3;
   --surface: #ffffff;
+  --surface-2: #f3f6fa;
   --ink: #0e1b3d;
   --muted: #4f6177;
   --line: #c3cfdc;
@@ -11,31 +34,20 @@
   --primary: #1034a6;
   --primary-ink: #ffffff;
   --primary-soft: #dce4f7;
+  --link: #1034a6;
   --scarlet: #ff2400;
   --danger: #c81e00;
+  --glow: 0 6px 18px -6px rgb(16 52 166 / 0.45);
+  --glow-scarlet: none;
+  --backdrop: radial-gradient(1100px 620px at 15% -8%, rgb(16 52 166 / 0.08), transparent 62%);
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a1024;
-    --surface: #121b36;
-    --ink: #e7edf5;
-    --muted: #9aacc2;
-    --line: #263453;
-    --stone: #6f88a3;
-    --primary: #3d62d6;
-    --primary-ink: #ffffff;
-    --primary-soft: #1b2a5c;
-    --scarlet: #ff3b1f;
-    --danger: #ff6a52;
-    color-scheme: dark;
-  }
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-link: var(--link);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -47,6 +59,8 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-funnel-sans);
   --font-display: var(--font-funnel-display);
+  --shadow-glow: var(--glow);
+  --shadow-glow-scarlet: var(--glow-scarlet);
 }
 
 html {
@@ -64,7 +78,8 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--backdrop), var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-funnel-sans), system-ui, sans-serif;
   overflow-x: clip;

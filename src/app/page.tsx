@@ -63,7 +63,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 href={hasPlan ? "/plan" : "/onboarding"}
-                className="bg-primary px-7 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
+                className="bg-primary px-7 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px"
               >
                 {hasPlan ? "Open today's checklist" : "Build my plan"}
               </Link>
@@ -142,7 +142,7 @@ export default function Home() {
         </p>
         <Link
           href={hasPlan ? "/plan" : "/onboarding"}
-          className="mt-8 inline-block bg-surface px-7 py-4 text-lg font-bold text-primary transition hover:bg-primary-soft active:translate-y-px"
+          className="mt-8 inline-block bg-ink px-7 py-4 text-lg font-bold text-bg transition hover:opacity-90 active:translate-y-px"
         >
           {hasPlan ? "Open today's checklist" : "Build my plan"}
         </Link>

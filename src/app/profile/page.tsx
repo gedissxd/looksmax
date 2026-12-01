@@ -6,6 +6,8 @@ import { useState } from "react";
 import { ProfileForm } from "@/components/ProfileForm";
 import { clearChat } from "@/lib/chatStore";
 import { clearPhotos } from "@/lib/photos";
+import { setThemeChoice, useThemeChoice } from "@/lib/theme";
+import type { ThemeChoice } from "@/lib/themeScript";
 import { deleteAllData, restartPlan, updateProfile, useAppState } from "@/lib/store";
 
 export default function ProfilePage() {
@@ -20,7 +22,7 @@ export default function ProfilePage() {
         <h1 className="display text-5xl">No profile yet</h1>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px"
         >
           Build my plan
         </Link>
@@ -43,7 +45,9 @@ export default function ProfilePage() {
         }}
       />
 
-      <section className="mx-auto mt-20 max-w-2xl border-t border-line pt-8" aria-labelledby="data-heading">
+      <Appearance />
+
+      <section className="mx-auto mt-12 max-w-2xl border-t border-line pt-8" aria-labelledby="data-heading">
         <h2 id="data-heading" className="text-xl font-bold">
           Your plan and data
         </h2>
@@ -129,5 +133,38 @@ function ConfirmRow({
         </button>
       </div>
     </div>
+  );
+}
+
+const THEMES: { value: ThemeChoice; label: string }[] = [
+  { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
+  { value: "system", label: "Match device" },
+];
+
+function Appearance() {
+  const choice = useThemeChoice();
+  return (
+    <section className="mx-auto mt-20 max-w-2xl border-t border-line pt-8" aria-labelledby="appearance-heading">
+      <h2 id="appearance-heading" className="text-xl font-bold">
+        Appearance
+      </h2>
+      <div role="radiogroup" aria-labelledby="appearance-heading" className="mt-4 inline-flex border border-line bg-surface">
+        {THEMES.map((t) => (
+          <button
+            key={t.value}
+            type="button"
+            role="radio"
+            aria-checked={choice === t.value}
+            onClick={() => setThemeChoice(t.value)}
+            className={`px-5 py-3 font-semibold transition-colors ${
+              choice === t.value ? "bg-primary text-primary-ink shadow-glow" : "text-muted hover:text-ink"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }

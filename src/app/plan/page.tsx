@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Checklist } from "@/components/Checklist";
+import { askAboutHref, Checklist } from "@/components/Checklist";
 import { DayGrid } from "@/components/DayGrid";
 import { NeedsPlan } from "@/components/NeedsPlan";
 import { RemindersCard } from "@/components/RemindersCard";
 import { dayNumber, focusAreas, milestones, tasksForDay, tipForDay, weekOf } from "@/lib/plan";
 import { currentStreak, daysComplete } from "@/lib/progress";
 import { restartPlan, toggleTask, useAppState } from "@/lib/store";
-import { PLAN_LENGTH } from "@/lib/types";
+import { PLAN_LENGTH, type Slot } from "@/lib/types";
+
+const SLOT_NAME: Record<Slot, string> = { am: "morning", anytime: "during the day", pm: "evening" };
 
 export default function PlanPage() {
   const state = useAppState();
@@ -49,6 +51,8 @@ function PlanView() {
   const locked = selected > today;
   const tip = tipForDay(profile, selected);
   const left = tasks.length - doneToday.length;
+  const ordered = (["am", "anytime", "pm"] as const).flatMap((slot) => tasks.filter((t) => t.slot === slot));
+  const next = ordered.find((t) => !doneToday.includes(t.id));
 
   const dayLabel = selected === today ? "Today" : selected > today ? "Coming up" : "Looking back";
   const status = locked
@@ -69,7 +73,7 @@ function PlanView() {
           <button
             type="button"
             onClick={restartPlan}
-            className="mt-6 bg-surface px-6 py-3 font-bold text-primary hover:bg-primary-soft"
+            className="mt-6 bg-ink px-6 py-3 font-bold text-bg transition hover:opacity-90 active:translate-y-px"
           >
             Start another 30 days
           </button>
@@ -78,48 +82,97 @@ function PlanView() {
 
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div className="min-w-0">
-          <header className="mb-10">
-            <p className="text-sm font-semibold text-muted">
-              {dayLabel}, week {weekOf(selected)} of 4
-            </p>
-            <h1 className="display mt-2 text-7xl sm:text-8xl">
-              Day {selected}
-              <span className="text-stone"> / {PLAN_LENGTH}</span>
-            </h1>
-            <div className="mt-6 flex items-baseline justify-between gap-4">
-              <p className="text-lg" aria-live="polite">
-                {status}
-              </p>
-              <p className="shrink-0 text-sm tabular-nums text-muted">
-                {doneToday.length}/{tasks.length} done
-              </p>
-            </div>
+          <header className="relative mb-6 overflow-hidden border border-line bg-surface/70 backdrop-blur-xl">
             <div
-              className="mt-3 h-1.5 bg-line"
-              role="progressbar"
-              aria-label={`Day ${selected} progress`}
-              aria-valuemin={0}
-              aria-valuemax={tasks.length}
-              aria-valuenow={doneToday.length}
-            >
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-24 size-72 bg-[radial-gradient(circle,rgb(47_90_232/0.45),transparent_65%)]"
+            />
+            <div className="relative p-6 sm:p-8">
+              <p className="text-sm font-semibold text-muted">
+                {dayLabel}, week {weekOf(selected)} of 4
+              </p>
+              <h1 className="display mt-2 text-6xl sm:text-8xl">
+                Day {selected}
+                <span className="text-stone"> / {PLAN_LENGTH}</span>
+              </h1>
+              <div className="mt-6 flex items-baseline justify-between gap-4">
+                <p className="text-lg" aria-live="polite">
+                  {status}
+                </p>
+                <p className="shrink-0 text-sm tabular-nums text-muted">
+                  {doneToday.length}/{tasks.length} done
+                </p>
+              </div>
               <div
-                className="h-full bg-primary transition-[width] duration-500"
-                style={{ width: `${tasks.length ? (doneToday.length / tasks.length) * 100 : 0}%` }}
-              />
+                className="mt-3 flex gap-1"
+                role="progressbar"
+                aria-label={`Day ${selected} progress`}
+                aria-valuemin={0}
+                aria-valuemax={tasks.length}
+                aria-valuenow={doneToday.length}
+              >
+                {ordered.map((t) => (
+                  <span
+                    key={t.id}
+                    className={`h-2 flex-1 transition-all duration-300 ${
+                      doneToday.includes(t.id) ? "bg-primary shadow-glow" : "bg-line"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
-            <dl className="mt-6 grid grid-cols-3 divide-x divide-line border border-line bg-surface">
+            <dl className="relative grid grid-cols-3 divide-x divide-line border-t border-line">
               {[
                 { label: "Day streak", value: streak, accent: streak > 0 },
-                { label: "Days complete", value: `${completeDays}/${PLAN_LENGTH}`, accent: false },
+                { label: "Complete", value: `${completeDays}/${PLAN_LENGTH}`, accent: false },
                 { label: "Week", value: `${weekOf(currentDay)}/4`, accent: false },
               ].map((stat) => (
-                <div key={stat.label} className="px-4 py-3">
+                <div key={stat.label} className="px-4 py-4 sm:px-8">
                   <dt className="text-xs font-semibold text-muted">{stat.label}</dt>
-                  <dd className={`display mt-1 text-3xl tabular-nums ${stat.accent ? "text-scarlet" : ""}`}>{stat.value}</dd>
+                  <dd
+                    className={`display mt-1 text-3xl tabular-nums ${
+                      stat.accent ? "text-scarlet [text-shadow:var(--glow-scarlet)]" : ""
+                    }`}
+                  >
+                    {stat.value}
+                  </dd>
                 </div>
               ))}
             </dl>
           </header>
+
+          {!locked &&
+            (next ? (
+              <section aria-labelledby="next-heading" className="mb-10 border border-line border-l-4 border-l-primary bg-surface-2 p-5 sm:p-6">
+                <h2 id="next-heading" className="text-xs font-semibold text-muted">
+                  Up next, {SLOT_NAME[next.slot]}
+                </h2>
+                <p className="mt-2 text-2xl font-bold leading-snug">{next.title}</p>
+                {next.detail && <p className="mt-1 max-w-xl leading-relaxed text-muted">{next.detail}</p>}
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleTask(selected, next.id)}
+                    className="bg-primary px-6 py-3 font-bold text-primary-ink shadow-glow transition hover:brightness-110 hover:shadow-glow active:translate-y-px"
+                  >
+                    Done
+                  </button>
+                  <Link
+                    href={askAboutHref(next)}
+                    className="border border-line px-5 py-3 font-semibold transition-colors hover:border-ink active:translate-y-px"
+                  >
+                    Ask Max how
+                  </Link>
+                </div>
+              </section>
+            ) : (
+              <section className="mb-10 border border-line border-l-4 border-l-scarlet bg-surface-2 p-5 sm:p-6">
+                <p className="text-2xl font-bold">All done for day {selected}.</p>
+                <p className="mt-1 text-muted">
+                  {selected === today ? "See you tomorrow. Consistency is the whole trick." : "Nice catch-up."}
+                </p>
+              </section>
+            ))}
 
           <div className="mb-10 lg:hidden">
             <DayGrid fill={fill} today={today} selected={selected} onSelect={setSelected} />
@@ -130,7 +183,7 @@ function PlanView() {
           <aside className="mt-10 border-l-4 border-scarlet bg-surface px-5 py-5" aria-label="Tip of the day">
             <h2 className="text-sm font-bold text-muted">Tip for day {selected}</h2>
             <p className="mt-2 text-lg leading-relaxed">{tip.text}</p>
-            <Link href="/coach" className="mt-3 inline-block font-semibold text-primary underline-offset-4 hover:underline">
+            <Link href="/coach" className="mt-3 inline-block font-semibold text-link underline-offset-4 hover:underline">
               Have a question? Ask your coach
             </Link>
           </aside>
@@ -153,7 +206,7 @@ function PlanView() {
             <ol className="mt-5 space-y-5">
               {areas.map((a, i) => (
                 <li key={a.id} className="grid grid-cols-[2rem_1fr] gap-x-2">
-                  <span className="display text-3xl text-primary">{i + 1}</span>
+                  <span className="display text-3xl text-link">{i + 1}</span>
                   <div>
                     <h3 className="font-bold">{a.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted">{a.why}</p>

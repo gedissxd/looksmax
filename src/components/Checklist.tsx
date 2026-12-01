@@ -53,7 +53,7 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                 {finished}/{items.length}
               </span>
             </div>
-            <ul className="divide-y divide-line overflow-hidden border border-line bg-surface">
+            <ul className="divide-y divide-line overflow-hidden border border-line bg-surface/80 backdrop-blur">
               {items.map((task) => {
                 const checked = done.includes(task.id);
                 return (
@@ -71,7 +71,7 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                       <span
                         aria-hidden
                         className={`mt-0.5 flex size-6 shrink-0 items-center justify-center border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary ${
-                          checked ? "border-primary bg-primary text-primary-ink" : locked ? "border-dashed border-line" : "border-muted"
+                          checked ? "border-primary bg-primary text-primary-ink shadow-glow" : locked ? "border-dashed border-line" : "border-muted"
                         }`}
                       >
                         {checked && (
@@ -90,7 +90,7 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                     <div className="flex shrink-0 flex-col items-end justify-between gap-2 py-4 pr-5">
                       <span className="text-xs font-semibold text-muted">{AREA_LABEL[task.area]}</span>
                       {PHOTO_TASKS.has(task.id) ? (
-                        <Link href="/photos" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                        <Link href="/photos" className="text-sm font-semibold text-link underline-offset-4 hover:underline">
                           Take photos
                         </Link>
                       ) : (

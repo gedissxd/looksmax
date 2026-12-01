@@ -8,7 +8,7 @@ export function NeedsPlan({ title, text }: { title: string; text: string }) {
       <p className="mt-4 text-lg text-muted">{text}</p>
       <Link
         href="/onboarding"
-        className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 active:translate-y-px"
+        className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink transition hover:brightness-110 hover:shadow-glow active:translate-y-px"
       >
         Build my plan
       </Link>
