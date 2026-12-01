@@ -40,7 +40,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href={hasPlan ? "/plan" : "/onboarding"}
-              className="rounded-full bg-cobalt px-8 py-4 text-lg font-bold text-cobalt-ink hover:brightness-110"
+              className="bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
             >
               {hasPlan ? "Open today's checklist" : "Build my plan"}
             </Link>
@@ -48,7 +48,7 @@ export default function Home() {
           </div>
         </div>
 
-        <figure className="rounded-3xl border border-line bg-surface p-4 sm:p-6">
+        <figure className="border border-line bg-surface p-4 sm:p-6">
           <DayGrid fill={PREVIEW_FILL} today={17} />
           <figcaption className="mt-4 text-sm text-muted">
             Each day fills up as you tick off its routine. This is day 17 of someone&apos;s plan.
@@ -63,7 +63,7 @@ export default function Home() {
         <ol className="mt-8 grid gap-8 sm:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="border-t-2 border-ink pt-4">
-              <span className="display text-5xl text-cobalt">{i + 1}</span>
+              <span className="display text-5xl text-scarlet">{i + 1}</span>
               <h3 className="mt-3 text-xl font-bold">{s.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
             </li>
@@ -71,11 +71,11 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="mt-24 rounded-3xl bg-ink px-6 py-10 text-bg sm:px-10 sm:py-14" aria-labelledby="safe">
+      <section className="mt-24 border-l-8 border-scarlet bg-primary px-6 py-10 text-primary-ink sm:px-10 sm:py-14" aria-labelledby="safe">
         <h2 id="safe" className="display max-w-3xl text-4xl sm:text-5xl">
           Real changes only. Nothing that hurts you.
         </h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed opacity-80">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed opacity-90">
           No bone smashing, no jaw myths, no steroids, no crash diets. Every task in your plan is safe, backed by
           evidence and suited to your age. When something needs a professional, your plan tells you to see one.
         </p>

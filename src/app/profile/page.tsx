@@ -19,7 +19,7 @@ export default function ProfilePage() {
         <h1 className="display text-5xl">No profile yet</h1>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block rounded-full bg-cobalt px-8 py-4 text-lg font-bold text-cobalt-ink hover:brightness-110"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
         >
           Build my plan
         </Link>
@@ -65,7 +65,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => setConfirm("restart")}
-              className="rounded-full border-2 border-line px-6 py-3 font-semibold hover:border-ink"
+              className="border-2 border-line px-6 py-3 font-semibold hover:border-ink"
             >
               Restart plan from day 1
             </button>
@@ -87,7 +87,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => setConfirm("delete")}
-              className="block rounded-full px-1 py-2 font-semibold text-danger underline-offset-4 hover:underline"
+              className="block px-1 py-2 font-semibold text-danger underline-offset-4 hover:underline"
             >
               Delete my data
             </button>
@@ -112,17 +112,17 @@ function ConfirmRow({
   onCancel: () => void;
 }) {
   return (
-    <div role="alert" className="rounded-2xl border border-line bg-surface p-4">
+    <div role="alert" className="border border-line bg-surface p-4">
       <p className="font-semibold">{text}</p>
       <div className="mt-3 flex flex-wrap gap-3">
         <button
           type="button"
           onClick={onConfirm}
-          className={`rounded-full px-5 py-2.5 font-bold ${danger ? "bg-danger text-white" : "bg-ink text-bg"}`}
+          className={`px-5 py-2.5 font-bold ${danger ? "bg-danger text-white" : "bg-primary text-primary-ink"}`}
         >
           {action}
         </button>
-        <button type="button" onClick={onCancel} className="rounded-full px-5 py-2.5 font-semibold hover:underline">
+        <button type="button" onClick={onCancel} className="px-5 py-2.5 font-semibold hover:underline">
           Cancel
         </button>
       </div>

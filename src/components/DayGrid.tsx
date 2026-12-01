@@ -14,7 +14,7 @@ interface DayGridProps {
 
 /**
  * The 30-day tracker. Each day is a small vial that fills as that day's checklist
- * gets ticked off. Rows are plan weeks.
+ * gets ticked off: stone blue while in progress, Egyptian blue when complete. Rows are plan weeks.
  */
 export function DayGrid({ fill, today, selected, onSelect, className = "" }: DayGridProps) {
   const days = Array.from({ length: PLAN_LENGTH }, (_, i) => i + 1);
@@ -33,23 +33,23 @@ export function DayGrid({ fill, today, selected, onSelect, className = "" }: Day
           <>
             <span
               aria-hidden
-              className="vial absolute inset-x-0 bottom-0 bg-cobalt"
-              style={{ height: `${pct}%`, opacity: full ? 1 : 0.85 }}
+              className={`vial absolute inset-x-0 bottom-0 ${full ? "bg-primary" : "bg-stone"}`}
+              style={{ height: `${pct}%` }}
             />
             <span
-              className={`relative z-10 -m-0.5 rounded px-0.5 text-xs font-bold tabular-nums sm:text-sm ${
-                full ? "text-cobalt-ink" : pct > 0 ? "bg-surface text-ink" : upcoming ? "text-muted" : "text-ink"
+              className={`relative z-10 -m-0.5 px-0.5 text-xs font-bold tabular-nums sm:text-sm ${
+                full ? "text-primary-ink" : pct > 0 ? "bg-surface text-ink" : upcoming ? "text-muted" : "text-ink"
               }`}
             >
               {day}
             </span>
             {isToday && (
-              <span aria-hidden className="absolute right-1 top-1 z-10 size-1.5 rounded-full bg-glow sm:size-2" />
+              <span aria-hidden className="absolute right-1 top-1 z-10 size-1.5 bg-scarlet sm:size-2" />
             )}
           </>
         );
 
-        const base = `relative flex aspect-[4/5] items-start justify-start overflow-hidden rounded-md p-1.5 sm:p-2 ${
+        const base = `relative flex aspect-[4/5] items-start justify-start overflow-hidden p-1.5 sm:p-2 ${
           upcoming ? "border border-dashed border-line bg-transparent" : "border border-line bg-surface"
         } ${isSelected ? "ring-2 ring-ink ring-offset-2 ring-offset-bg" : ""}`;
 

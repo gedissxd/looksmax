@@ -1,31 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #eef1f4;
+  /* Egyptian blue, stone blue and scarlet. */
+  --bg: #e9eef3;
   --surface: #ffffff;
-  --ink: #18202b;
-  --muted: #566170;
-  --line: #d3dae2;
-  --cobalt: #2944e0;
-  --cobalt-ink: #ffffff;
-  --cobalt-soft: #dde3ff;
-  --glow: #ffd23f;
-  --danger: #b42318;
+  --ink: #0e1b3d;
+  --muted: #4f6177;
+  --line: #c3cfdc;
+  --stone: #7e97b0;
+  --primary: #1034a6;
+  --primary-ink: #ffffff;
+  --primary-soft: #dce4f7;
+  --scarlet: #ff2400;
+  --danger: #c81e00;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e141c;
-    --surface: #161e29;
-    --ink: #e7edf3;
-    --muted: #97a3b3;
-    --line: #2a3543;
-    --cobalt: #7a90ff;
-    --cobalt-ink: #0e141c;
-    --cobalt-soft: #1f2a57;
-    --glow: #ffd23f;
-    --danger: #ff8a7a;
+    --bg: #0a1024;
+    --surface: #121b36;
+    --ink: #e7edf5;
+    --muted: #9aacc2;
+    --line: #263453;
+    --stone: #6f88a3;
+    --primary: #3d62d6;
+    --primary-ink: #ffffff;
+    --primary-soft: #1b2a5c;
+    --scarlet: #ff3b1f;
+    --danger: #ff6a52;
     color-scheme: dark;
   }
 }
@@ -36,16 +39,25 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-ink: var(--cobalt-ink);
-  --color-cobalt-soft: var(--cobalt-soft);
-  --color-glow: var(--glow);
+  --color-stone: var(--stone);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-scarlet: var(--scarlet);
   --color-danger: var(--danger);
   --font-sans: var(--font-bricolage);
 }
 
 html {
   background: var(--bg);
+}
+
+/* Square corners everywhere, including browser-default rounded controls. */
+*,
+*::before,
+*::after,
+::file-selector-button {
+  border-radius: 0 !important;
 }
 
 body {
@@ -63,10 +75,11 @@ body {
   line-height: 0.95;
 }
 
-:focus-visible {
-  outline: 3px solid var(--cobalt);
-  outline-offset: 2px;
-  border-radius: 6px;
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
 }
 
 /* The vial fill in each day of the 30-day grid. */

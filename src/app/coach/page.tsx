@@ -43,7 +43,7 @@ export default function CoachPage() {
         </p>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block rounded-full bg-cobalt px-8 py-4 text-lg font-bold text-cobalt-ink hover:brightness-110"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
         >
           Build my plan
         </Link>
@@ -152,7 +152,7 @@ function Chat({
               clearChat();
               setError(null);
             }}
-            className="shrink-0 rounded-full border-2 border-line px-4 py-2 text-sm font-semibold hover:border-ink"
+            className="shrink-0 border-2 border-line px-4 py-2 text-sm font-semibold hover:border-ink"
           >
             Clear chat
           </button>
@@ -169,7 +169,7 @@ function Chat({
                   key={s}
                   type="button"
                   onClick={() => submit(s)}
-                  className="rounded-2xl border-2 border-line bg-surface px-4 py-2.5 text-left font-semibold hover:border-ink"
+                  className="border-2 border-line bg-surface px-4 py-2.5 text-left font-semibold hover:border-ink"
                 >
                   {s}
                 </button>
@@ -178,7 +178,7 @@ function Chat({
                 <button
                   type="button"
                   onClick={() => fileInput.current?.click()}
-                  className="rounded-2xl border-2 border-dashed border-cobalt px-4 py-2.5 text-left font-semibold text-cobalt hover:bg-cobalt-soft"
+                  className="border-2 border-dashed border-primary px-4 py-2.5 text-left font-semibold text-primary hover:bg-primary-soft"
                 >
                   Get feedback on a photo
                 </button>
@@ -190,7 +190,7 @@ function Chat({
         {history.map((m, i) =>
           m.role === "user" ? (
             <div key={i} className="flex justify-end">
-              <div className="max-w-[85%] rounded-3xl rounded-br-md bg-cobalt px-5 py-3 text-cobalt-ink">
+              <div className="max-w-[85%] bg-primary px-5 py-3 text-primary-ink">
                 {m.hadImage && <p className="mb-1 text-sm font-semibold opacity-80">Photo sent</p>}
                 {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
               </div>
@@ -211,13 +211,13 @@ function Chat({
         )}
 
         {error && (
-          <div role="alert" className="rounded-2xl border-l-4 border-danger bg-surface px-5 py-4">
+          <div role="alert" className="border-l-4 border-danger bg-surface px-5 py-4">
             <p className="font-semibold">{error}</p>
             {retry && (
               <button
                 type="button"
                 onClick={() => void send(retry)}
-                className="mt-2 font-semibold text-cobalt underline-offset-4 hover:underline"
+                className="mt-2 font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Try again
               </button>
@@ -237,13 +237,13 @@ function Chat({
         {photo && (
           <div className="mb-3 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
-            <img src={photo.preview} alt="Photo to send" className="size-16 rounded-xl object-cover" />
+            <img src={photo.preview} alt="Photo to send" className="size-16 object-cover" />
             <button type="button" onClick={() => setPhoto(null)} className="text-sm font-semibold text-muted hover:text-ink">
               Remove photo
             </button>
           </div>
         )}
-        <div className="flex items-end gap-2 rounded-3xl border-2 border-line bg-surface p-2 focus-within:border-cobalt">
+        <div className="flex items-end gap-2 border-2 border-line bg-surface p-2 focus-within:border-primary">
           {photosAllowed && (
             <>
               <input
@@ -261,7 +261,7 @@ function Chat({
                 type="button"
                 onClick={() => fileInput.current?.click()}
                 aria-label="Add a photo"
-                className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-cobalt-soft hover:text-ink"
+                className="flex size-11 shrink-0 items-center justify-center text-muted hover:bg-primary-soft hover:text-ink"
               >
                 <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2}>
                   <path d="M4 8h3l2-3h6l2 3h3v11H4z" strokeLinejoin="round" />
@@ -292,7 +292,7 @@ function Chat({
           <button
             type="submit"
             disabled={busy || (!draft.trim() && !photo)}
-            className="h-11 shrink-0 rounded-full bg-cobalt px-5 font-bold text-cobalt-ink hover:brightness-110 disabled:opacity-40"
+            className="h-11 shrink-0 bg-primary px-5 font-bold text-primary-ink hover:brightness-110 disabled:opacity-40"
           >
             Send
           </button>

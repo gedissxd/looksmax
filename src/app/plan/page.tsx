@@ -20,7 +20,7 @@ export default function PlanPage() {
         <p className="mt-4 text-lg text-muted">Answer six quick questions and your 30-day checklist will be ready.</p>
         <Link
           href="/onboarding"
-          className="mt-8 inline-block rounded-full bg-cobalt px-8 py-4 text-lg font-bold text-cobalt-ink hover:brightness-110"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-lg font-bold text-primary-ink hover:brightness-110"
         >
           Build my plan
         </Link>
@@ -67,7 +67,7 @@ function PlanView() {
   return (
     <div className="pt-4 sm:pt-8">
       {finished && (
-        <div className="mb-10 rounded-3xl bg-ink px-6 py-8 text-bg sm:px-10">
+        <div className="mb-10 border-l-8 border-scarlet bg-primary px-6 py-8 text-primary-ink sm:px-10">
           <h2 className="display text-4xl sm:text-5xl">30 days done.</h2>
           <p className="mt-3 max-w-xl opacity-80">
             Compare your before and after photos. Keep the habits that worked, then start another 30 days to build on
@@ -76,7 +76,7 @@ function PlanView() {
           <button
             type="button"
             onClick={restartPlan}
-            className="mt-6 rounded-full bg-glow px-6 py-3 font-bold text-ink hover:brightness-105"
+            className="mt-6 bg-surface px-6 py-3 font-bold text-primary hover:bg-primary-soft"
           >
             Start another 30 days
           </button>
@@ -104,10 +104,10 @@ function PlanView() {
 
           <Checklist tasks={tasks} done={doneToday} locked={locked} onToggle={(id) => toggleTask(selected, id)} />
 
-          <aside className="mt-10 rounded-2xl border-l-4 border-glow bg-surface px-5 py-5" aria-label="Tip of the day">
+          <aside className="mt-10 border-l-4 border-scarlet bg-surface px-5 py-5" aria-label="Tip of the day">
             <h2 className="text-sm font-bold text-muted">Tip for day {selected}</h2>
             <p className="mt-2 text-lg leading-relaxed">{tip.text}</p>
-            <Link href="/coach" className="mt-3 inline-block font-semibold text-cobalt underline-offset-4 hover:underline">
+            <Link href="/coach" className="mt-3 inline-block font-semibold text-primary underline-offset-4 hover:underline">
               Have a question? Ask your coach
             </Link>
           </aside>
@@ -130,7 +130,7 @@ function PlanView() {
             <ol className="mt-5 space-y-5">
               {areas.map((a, i) => (
                 <li key={a.id} className="grid grid-cols-[2rem_1fr] gap-x-2">
-                  <span className="display text-3xl text-cobalt">{i + 1}</span>
+                  <span className="display text-3xl text-primary">{i + 1}</span>
                   <div>
                     <h3 className="font-bold">{a.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted">{a.why}</p>
@@ -150,8 +150,8 @@ function PlanView() {
                 <li key={m.week} className="relative">
                   <span
                     aria-hidden
-                    className={`absolute -left-[27px] top-1.5 size-3 rounded-full border-2 border-bg ${
-                      weekOf(currentDay) >= m.week ? "bg-cobalt" : "bg-line"
+                    className={`absolute -left-[27px] top-1.5 size-3 border-2 border-bg ${
+                      weekOf(currentDay) >= m.week ? "bg-primary" : "bg-line"
                     }`}
                   />
                   <h3 className="font-bold">{m.week === 4 ? "By day 30" : `By the end of week ${m.week}`}</h3>

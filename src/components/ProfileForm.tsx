@@ -50,7 +50,7 @@ function Choices<T extends string | number>({
               checked={isOn(o.value)}
               onChange={() => onChange(o.value)}
             />
-            <span className="inline-flex flex-col rounded-2xl border-2 border-line bg-surface px-4 py-2.5 font-semibold peer-checked:border-cobalt peer-checked:bg-cobalt-soft peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt hover:border-ink">
+            <span className="inline-flex flex-col border-2 border-line bg-surface px-4 py-2.5 font-semibold peer-checked:border-primary peer-checked:bg-primary-soft peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:border-ink">
               {o.label}
               {o.hint && <span className="text-xs font-normal text-muted">{o.hint}</span>}
             </span>
@@ -95,7 +95,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
               autoComplete="off"
               value={ageText}
               onChange={(e) => setAgeText(e.target.value.replace(/\D/g, "").slice(0, 3))}
-              className="w-32 rounded-2xl border-2 border-line bg-surface px-4 py-3 text-xl font-bold focus:border-cobalt focus:outline-none"
+              className="w-32 border-2 border-line bg-surface px-4 py-3 text-xl font-bold focus:border-primary focus:outline-none"
               aria-describedby="age-error"
             />
             {ageText && !ageValid && (
@@ -291,7 +291,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
         </p>
         <div className="flex gap-1.5" aria-hidden>
           {steps.map((s, i) => (
-            <span key={s.title} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-cobalt" : "bg-line"}`} />
+            <span key={s.title} className={`h-1.5 flex-1 ${i <= step ? "bg-primary" : "bg-line"}`} />
           ))}
         </div>
         <h1 className="display mt-6 text-5xl sm:text-6xl">{current.title}</h1>
@@ -304,7 +304,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
           <button
             type="button"
             onClick={() => setStep(step - 1)}
-            className="rounded-full border-2 border-line px-6 py-3 font-semibold hover:border-ink"
+            className="border-2 border-line px-6 py-3 font-semibold hover:border-ink"
           >
             Back
           </button>
@@ -312,7 +312,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
         <button
           type="submit"
           disabled={!current.valid}
-          className="rounded-full bg-cobalt px-7 py-3 font-bold text-cobalt-ink hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+          className="bg-primary px-7 py-3 font-bold text-primary-ink hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {last ? submitLabel : "Next"}
         </button>

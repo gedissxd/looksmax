@@ -46,13 +46,13 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                 {finished}/{items.length}
               </span>
             </div>
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+            <ul className="divide-y divide-line overflow-hidden border border-line bg-surface">
               {items.map((task) => {
                 const checked = done.includes(task.id);
                 return (
                   <li key={task.id}>
                     <label
-                      className={`flex gap-4 px-4 py-4 ${locked ? "cursor-default" : "cursor-pointer hover:bg-cobalt-soft/40"}`}
+                      className={`flex gap-4 px-4 py-4 ${locked ? "cursor-default" : "cursor-pointer hover:bg-primary-soft/40"}`}
                     >
                       <input
                         type="checkbox"
@@ -63,8 +63,8 @@ export function Checklist({ tasks, done, locked = false, onToggle }: ChecklistPr
                       />
                       <span
                         aria-hidden
-                        className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt ${
-                          checked ? "border-cobalt bg-cobalt text-cobalt-ink" : locked ? "border-dashed border-line" : "border-muted"
+                        className={`mt-0.5 flex size-6 shrink-0 items-center justify-center border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary ${
+                          checked ? "border-primary bg-primary text-primary-ink" : locked ? "border-dashed border-line" : "border-muted"
                         }`}
                       >
                         {checked && (
