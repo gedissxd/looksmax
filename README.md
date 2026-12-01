@@ -1,5 +1,7 @@
 # Looksmax
 
+Live at **https://looksmax-zeta.vercel.app**
+
 A free 30-day glow-up planner. Users answer six quick questions (age, goals, skin, hair, body, time and budget) and get:
 
 - **Their five biggest wins**: the highest-impact changes for them, ranked, with what each costs at their budget.
@@ -52,7 +54,13 @@ npm test
 
 ## Deploy
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com/new). In the project's settings, add `GEMINI_API_KEY` under Environment Variables to switch on the coach.
+The app is deployed to Vercel as the `looksmax` project. To deploy a new version from the command line:
+
+```bash
+npx vercel deploy --prod
+```
+
+To switch on the coach in production, add `GEMINI_API_KEY` in the Vercel project under Settings → Environment Variables, then redeploy. To deploy automatically on every push, connect the GitHub repo under Settings → Git.
 
 ## Project layout
 
