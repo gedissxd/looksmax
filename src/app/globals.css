@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* personal-site/ is a separate app; keep its classes out of this bundle. */
+@source not "../../personal-site";
 
 :root {
   /* Dark is the default look: deep Egyptian blue, stone blue and scarlet, with glowing accents. */
